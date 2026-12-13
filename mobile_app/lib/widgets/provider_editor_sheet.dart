@@ -2,7 +2,7 @@
 // Permite elegir el formato de API, configurar URL base, modelo, temperatura,
 // probar la conexión directamente desde el motor Rust y guardar la clave cifrada.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../models/agent_models.dart';

@@ -2,7 +2,7 @@
 // Incluye tarjetas diferenciadas, indicador de fase del motor Rust en tiempo real,
 // panel colapsable de razonamiento y renderizado Markdown fluido durante el streaming.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -256,23 +256,51 @@ class _MessageCardState extends State<MessageCard> {
               MarkdownBody(
                 data: markdownSource,
                 selectable: true,
-                styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context))
-                    .copyWith(
+                styleSheet: MarkdownStyleSheet(
                   p: textTheme.bodyLarge,
+                  h1: textTheme.headlineSmall,
+                  h2: textTheme.titleLarge,
+                  h3: textTheme.titleMedium,
+                  strong: textTheme.bodyLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                  em: textTheme.bodyLarge?.copyWith(
+                    fontStyle: FontStyle.italic,
+                  ),
+                  a: textTheme.bodyLarge?.copyWith(
+                    color: scheme.primary,
+                    decoration: TextDecoration.underline,
+                  ),
+                  listBullet: textTheme.bodyLarge?.copyWith(
+                    color: scheme.primary,
+                  ),
                   code: GoogleFonts.jetBrainsMono(
                     fontSize: 13,
                     backgroundColor: scheme.surfaceContainerHigh,
                     color: scheme.primary,
                   ),
+                  codeblockPadding: const EdgeInsets.all(12),
                   codeblockDecoration: BoxDecoration(
                     color: scheme.surfaceContainer,
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: scheme.outlineVariant),
                   ),
+                  blockquote: textTheme.bodyMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                  blockquotePadding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
                   blockquoteDecoration: BoxDecoration(
                     color: scheme.surfaceContainer,
                     border: Border(
                       left: BorderSide(color: scheme.primary, width: 3),
+                    ),
+                  ),
+                  horizontalRuleDecoration: BoxDecoration(
+                    border: Border(
+                      top: BorderSide(width: 1, color: scheme.outlineVariant),
                     ),
                   ),
                 ),

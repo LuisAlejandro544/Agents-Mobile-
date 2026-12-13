@@ -69,6 +69,7 @@ rm -rf "$APP_DIR/rust"
 cp -r /tmp/rust_backup/rust "$APP_DIR/rust"
 cp /tmp/rust_backup/flutter_rust_bridge.yaml "$APP_DIR/flutter_rust_bridge.yaml"
 rm -rf /tmp/rust_backup
+rm -rf "$APP_DIR/integration_test"
 
 echo "==> Generando bindings FFI Dart/Rust"
 flutter_rust_bridge_codegen generate

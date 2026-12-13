@@ -2,7 +2,7 @@
 // Representan perfiles de proveedores API, modos de agente (personas),
 // mensajes en streaming, sesiones persistidas y preferencias de interfaz.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum ProviderPresetFormat {
   openAiCompatible,

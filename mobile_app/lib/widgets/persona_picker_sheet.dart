@@ -2,7 +2,7 @@
 // Permite alternar entre Agente General, El Arquitecto, El Detective y El Optimizador
 // sin abandonar el hilo de conversación activo.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../models/agent_models.dart';
 

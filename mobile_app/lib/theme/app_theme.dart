@@ -2,7 +2,7 @@
 // Soporta Modo Claro, Modo Oscuro y tres paletas de acento seleccionables en tiempo real,
 // manteniendo alto contraste, superficies táctiles definidas y tipografía legible en móvil.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../models/agent_models.dart';
 

@@ -2,7 +2,7 @@
 // Almacena las API Keys cifradas en Android Keystore y permite probar la conexión TLS
 // directamente usando el motor nativo Rust antes de chatear.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../models/agent_models.dart';

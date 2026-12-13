@@ -2,7 +2,7 @@
 // Permite cambiar entre Modo Claro, Oscuro o Sistema, elegir paleta de acento,
 // editar instrucciones globales y consultar diagnósticos en vivo del motor Rust.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../models/agent_models.dart';

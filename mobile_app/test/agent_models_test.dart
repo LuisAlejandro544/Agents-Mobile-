@@ -1,7 +1,7 @@
 // Pruebas unitarias en Dart para validar serialización, enmascarado de API Keys
 // y presets de modos del agente sin depender de widgets ni del motor nativo.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kinetik_agent/models/agent_models.dart';
 

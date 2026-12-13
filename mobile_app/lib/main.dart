@@ -2,7 +2,7 @@
 // Inicializa los bindings de Flutter, arranca el puente nativo FFI hacia Rust,
 // configura GoRouter con las 4 pantallas y aplica el tema Claro/Oscuro reactivo.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -84,6 +84,13 @@ class KinetikAgentApp extends ConsumerWidget {
       themeMode: settings.themeMode,
       theme: AppTheme.buildTheme(Brightness.light, settings.accentPalette),
       darkTheme: AppTheme.buildTheme(Brightness.dark, settings.accentPalette),
+      builder: (context, child) {
+        // Puente temporal para paquetes pub que aún usan flutter/material.dart (flutter_markdown_plus)
+        // ignore: deprecated_member_use
+        return MaterialUiCompatibilityBridge(
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
       routerConfig: _router,
     );
   }
