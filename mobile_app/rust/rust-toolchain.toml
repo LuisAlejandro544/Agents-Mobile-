@@ -1,0 +1,10 @@
+# Fija la versión exacta de Rust (1.100.1) y las arquitecturas Android (32 y 64 bits)
+# para que Cargo descargue y compile las dependencias de forma consistente en CI.
+
+[toolchain]
+channel = "1.100.1"
+targets = [
+  "aarch64-linux-android",
+  "armv7-linux-androideabi",
+  "x86_64-linux-android",
+]

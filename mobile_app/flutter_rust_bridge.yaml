@@ -1,0 +1,5 @@
+# Configuración de flutter_rust_bridge v2.13 para generar el puente entre Rust y Dart.
+rust_input: crate::api
+rust_root: rust/
+dart_output: lib/src/rust
+dart_entrypoint_class_name: RustLib

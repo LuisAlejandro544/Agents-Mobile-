@@ -1,0 +1,27 @@
+# Archivo de manifiesto de Cargo para el motor nativo en Rust de Kinetik Agent.
+# Define las dependencias para networking HTTPS (rustls + ring + webpki-roots),
+# runtime asíncrono (tokio), parseo de Server-Sent Events (SSE) y puente FFI con Flutter.
+
+[package]
+name = "rust_lib_kinetik_agent"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[lib]
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+flutter_rust_bridge = "=2.13.0"
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "sync", "time"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "stream", "json", "http2", "charset"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "logging", "std", "tls12"] }
+webpki-roots = "1.0"
+eventsource-stream = "0.2"
+futures = "0.3"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+anyhow = "1.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }

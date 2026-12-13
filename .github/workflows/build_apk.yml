@@ -1,0 +1,103 @@
+# Workflow de GitHub Actions para compilar el APK Debug de Kinetik Agent (Flutter + Dart + Rust).
+# Incluye caché para Flutter/Dart Pub, Cargo/Rust 1.100.1, flutter_rust_bridge_codegen y Gradle 9.9.4,
+# apoyándose en los scripts modulares mobile_app/scripts/*.sh.
+
+name: Build Kinetik Agent Debug APK
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build_debug_apk:
+    name: Cache Deps, Test & Build Debug APK (32-bit & 64-bit)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Set up Flutter & Dart (stable with cache)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Cache Dart Pub & .dart_tool packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.pub-cache
+            mobile_app/.dart_tool
+          key: ${{ runner.os }}-pub-${{ hashFiles('mobile_app/pubspec.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pub-
+
+      - name: Set up Rust 1.100.1 with Android 32/64-bit targets
+        uses: dtolnay/rust-action@stable
+        with:
+          toolchain: '1.100.1'
+          targets: |
+            aarch64-linux-android
+            armv7-linux-androideabi
+            x86_64-linux-android
+
+      - name: Cache Rust crates & target artifacts (Swatinem/rust-cache)
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            mobile_app/rust
+          cache-on-failure: true
+
+      - name: Cache Cargo bin tools (flutter_rust_bridge_codegen)
+        id: cache-cargo-bin
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/flutter_rust_bridge_codegen
+          key: ${{ runner.os }}-frb-codegen-2.13.0-rust-1.100.1
+
+      - name: Install flutter_rust_bridge_codegen 2.13.0 (if not cached)
+        if: steps.cache-cargo-bin.outputs.cache-hit != 'true'
+        run: cargo install flutter_rust_bridge_codegen --version 2.13.0 --locked
+
+      - name: Configure Android SDK & NDK paths
+        run: |
+          SDK_PATH="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK_PATH" >> $GITHUB_ENV
+          if [ ! -d "$SDK_PATH/ndk" ] || [ -z "$(ls -A "$SDK_PATH/ndk" 2>/dev/null)" ]; then
+            yes | "$SDK_PATH/cmdline-tools/latest/bin/sdkmanager" "ndk;27.2.12479018" "cmake;3.22.1"
+          fi
+          NDK_PATH=$(ls -d "$SDK_PATH/ndk/"* | sort -V | tail -n 1)
+          echo "ANDROID_NDK_HOME=$NDK_PATH" >> $GITHUB_ENV
+
+      - name: Set up Gradle cache (Gradle 9.9.4)
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: false
+
+      - name: Prepare Android Gradle wrapper & Rust-Flutter bridge (.sh)
+        run: |
+          chmod +x mobile_app/scripts/prepare_toolchain.sh mobile_app/scripts/build_debug_apk.sh
+          bash mobile_app/scripts/prepare_toolchain.sh
+
+      - name: Fetch dependencies, run tests & build Debug APK (.sh)
+        run: bash mobile_app/scripts/build_debug_apk.sh
+
+      - name: Upload Debug APK Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: kinetik-agent-debug-apks
+          path: |
+            mobile_app/build/app/outputs/flutter-apk/app-debug.apk
+            mobile_app/build/app/outputs/flutter-apk/app-armeabi-v7a-debug.apk
+            mobile_app/build/app/outputs/flutter-apk/app-arm64-v8a-debug.apk
+            mobile_app/build/app/outputs/flutter-apk/app-x86_64-debug.apk

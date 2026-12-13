@@ -1,0 +1,6 @@
+{
+  "name": "Kinetik Agent",
+  "description": "Mobile AI agent app built with Flutter, Dart, and Rust with streaming chat and user-managed API keys.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
