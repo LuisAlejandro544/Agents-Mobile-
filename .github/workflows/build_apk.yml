@@ -43,13 +43,10 @@ jobs:
             ${{ runner.os }}-pub-
 
       - name: Set up Rust 1.100.1 with Android 32/64-bit targets
-        uses: dtolnay/rust-action@stable
+        uses: dtolnay/rust-toolchain@master
         with:
           toolchain: '1.100.1'
-          targets: |
-            aarch64-linux-android
-            armv7-linux-androideabi
-            x86_64-linux-android
+          targets: aarch64-linux-android, armv7-linux-androideabi, x86_64-linux-android
 
       - name: Cache Rust crates & target artifacts (Swatinem/rust-cache)
         uses: Swatinem/rust-cache@v2
