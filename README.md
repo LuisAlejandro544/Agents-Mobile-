@@ -19,16 +19,15 @@ Aplicación móvil Android (`.apk`) de inteligencia artificial agéntica con str
 - **Bóveda de API Keys Cifrada:** El usuario ingresa y administra sus propias claves dentro de Android Keystore (`RSA OAEP + AES-GCM`) y puede probar la conexión TLS directamente desde Rust antes de chatear.
 - **Interfaz Móvil Multipantalla:** Navegación inferior ergonómica con 4 pantallas dedicadas (`Agente`, `Sesiones`, `Bóveda API`, `Ajustes`), tarjetas Markdown y paneles colapsables de razonamiento.
 - **Modo Claro, Oscuro y Paletas:** Cambio instantáneo entre tema claro, oscuro o del sistema y 3 paletas de acento configurables.
-- **Soporte Multi-Arquitectura:** Compila binarios nativos `.so` para 32 bits (`armeabi-v7a`) y 64 bits (`arm64-v8a`, `x86_64`).
+- **Soporte Multi-Arquitectura Móvil:** Compila binarios nativos `.so` exclusivos para teléfonos ARM de 32 bits (`armeabi-v7a`) y 64 bits (`arm64-v8a`), descartando arquitecturas de PC (`x86`/`x86_64`).
 
-## Cómo Compilar el `.apk` Debug (GitHub Actions)
+## Cómo Compilar los `.apk` Debug (GitHub Actions)
 
 1. Sube los cambios a la rama `main` o `master` de GitHub (o dispara manualmente `workflow_dispatch`).
 2. Abre la pestaña **Actions** en GitHub y selecciona **Build Kinetik Agent Debug APK**.
-3. Al finalizar, descarga el artefacto `kinetik-agent-debug-apks`:
-   - `app-debug.apk`: APK universal (32 y 64 bits).
-   - `app-arm64-v8a-debug.apk`: APK ligero para teléfonos ARM de 64 bits.
-   - `app-armeabi-v7a-debug.apk`: APK para teléfonos ARM de 32 bits.
+3. Al finalizar, descarga el artefacto correspondiente a tu dispositivo móvil:
+   - `kinetik-agent-debug-arm64-v8a-64bit` (`app-arm64-v8a-debug.apk`): APK para teléfonos ARM de 64 bits.
+   - `kinetik-agent-debug-armeabi-v7a-32bit` (`app-armeabi-v7a-debug.apk`): APK para teléfonos ARM de 32 bits.
 
 ## Nota sobre la Raíz Web
 

@@ -29,7 +29,7 @@
     │   ├── gradle/wrapper/
     │   │   └── gradle-wrapper.properties # Fija Gradle 9.9.4 con checksum SHA-256 oficial
     │   └── app/
-    │       ├── build.gradle.kts          # minSdk 23, targetSdk/compileSdk Flutter, ABIs armeabi-v7a/arm64-v8a/x86_64
+    │       ├── build.gradle.kts          # minSdk 23, targetSdk/compileSdk Flutter, split ABI móvil armeabi-v7a y arm64-v8a
     │       └── src/main/
     │           ├── AndroidManifest.xml   # Permisos INTERNET/ACCESS_NETWORK_STATE, allowBackup=false (Keystore)
     │           ├── kotlin/.../MainActivity.kt

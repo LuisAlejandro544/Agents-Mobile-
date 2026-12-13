@@ -1,6 +1,6 @@
 // Configuración Gradle del módulo principal :app de Kinetik Agent.
-// Define minSdk 23 (requerido por flutter_secure_storage v10), soporte obligatorio para
-// arquitecturas de 32 bits (armeabi-v7a) y 64 bits (arm64-v8a, x86_64), y firma debug.
+// Define minSdk 23 (requerido por flutter_secure_storage v10), soporte para
+// arquitecturas ARM móviles de 32 bits (armeabi-v7a) y 64 bits (arm64-v8a), y firma debug.
 
 plugins {
     id("com.android.application")

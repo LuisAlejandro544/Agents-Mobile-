@@ -23,4 +23,4 @@ Aplicación móvil Android (`.apk`) de AI agéntica con streaming SSE en tiempo 
 1. Sube este repositorio a GitHub (`main` o `master`).
 2. Abre la pestaña **Actions** en GitHub desde tu teléfono o navegador.
 3. Ejecuta o espera a que finalice el workflow **Build Kinetik Agent Debug APK**.
-4. Descarga el artefacto `kinetik-agent-debug-apks` (`app-debug.apk` universal o los APK Debug por arquitectura).
+4. Descarga el artefacto correspondiente a tu teléfono: `kinetik-agent-debug-arm64-v8a-64bit` (64 bits, mayoría de teléfonos modernos) o `kinetik-agent-debug-armeabi-v7a-32bit` (32 bits).

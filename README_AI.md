@@ -11,7 +11,7 @@ Documento de referencia rápida para lectura automatizada por LLMs.
 ## Versiones Fijadas
 - **Flutter / Dart:** `3.50.x` / `3.14.x` (`sdk: '>=3.13.0 <4.0.0'`)
 - **Rust:** `1.100.1` (`mobile_app/rust/rust-toolchain.toml`)
-- **Targets Rust Android:** `aarch64-linux-android`, `armv7-linux-androideabi`, `x86_64-linux-android`
+- **Targets Rust Android:** `aarch64-linux-android` (64 bits móvil), `armv7-linux-androideabi` (32 bits móvil)
 - **Bridge FFI:** `flutter_rust_bridge` `=2.13.0` (`rust_input: crate::api`, `dart_output: lib/src/rust`, `RustLib`)
 - **Gradle / AGP / Kotlin:** Gradle `9.9.4` / AGP `9.3.1` / Kotlin `2.4.20` / JDK `17` / `minSdk 23`
 
@@ -32,12 +32,10 @@ Documento de referencia rápida para lectura automatizada por LLMs.
 # 1. Preparar Android, Gradle 9.9.4, Cargokit y bindings FRB
 bash mobile_app/scripts/prepare_toolchain.sh
 
-# 2. Descargar deps, ejecutar tests y compilar APKs Debug (universal + split ABI)
+# 2. Descargar deps, ejecutar tests y compilar APKs Debug divididos (solo ARM 32 y 64 bits)
 bash mobile_app/scripts/build_debug_apk.sh
 ```
 
 ## Salidas de Compilación (GitHub Actions: `.github/workflows/build_apk.yml`)
-- `mobile_app/build/app/outputs/flutter-apk/app-debug.apk`
-- `mobile_app/build/app/outputs/flutter-apk/app-armeabi-v7a-debug.apk`
-- `mobile_app/build/app/outputs/flutter-apk/app-arm64-v8a-debug.apk`
-- `mobile_app/build/app/outputs/flutter-apk/app-x86_64-debug.apk`
+- `kinetik-agent-debug-arm64-v8a-64bit`: `mobile_app/build/app/outputs/flutter-apk/app-arm64-v8a-debug.apk`
+- `kinetik-agent-debug-armeabi-v7a-32bit`: `mobile_app/build/app/outputs/flutter-apk/app-armeabi-v7a-debug.apk`

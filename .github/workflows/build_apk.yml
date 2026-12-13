@@ -42,12 +42,12 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pub-
 
-      - name: Set up Rust 1.100.1 with Android 32/64-bit targets & rustfmt
+      - name: Set up Rust 1.100.1 with Android ARM 32/64-bit targets & rustfmt
         uses: dtolnay/rust-toolchain@master
         with:
           toolchain: '1.100.1'
           components: rustfmt
-          targets: aarch64-linux-android, armv7-linux-androideabi, x86_64-linux-android
+          targets: aarch64-linux-android, armv7-linux-androideabi
 
       - name: Cache Rust crates & target artifacts (Swatinem/rust-cache)
         uses: Swatinem/rust-cache@v2
@@ -97,12 +97,16 @@ jobs:
       - name: Fetch dependencies, run tests & build Debug APK (.sh)
         run: bash mobile_app/scripts/build_debug_apk.sh
 
-      - name: Upload Debug APK Artifacts
+      - name: Upload 64-bit ARM Debug APK (arm64-v8a)
         uses: actions/upload-artifact@v6
         with:
-          name: kinetik-agent-debug-apks
-          path: |
-            mobile_app/build/app/outputs/flutter-apk/app-debug.apk
-            mobile_app/build/app/outputs/flutter-apk/app-armeabi-v7a-debug.apk
-            mobile_app/build/app/outputs/flutter-apk/app-arm64-v8a-debug.apk
-            mobile_app/build/app/outputs/flutter-apk/app-x86_64-debug.apk
+          name: kinetik-agent-debug-arm64-v8a-64bit
+          path: mobile_app/build/app/outputs/flutter-apk/app-arm64-v8a-debug.apk
+          if-no-files-found: error
+
+      - name: Upload 32-bit ARM Debug APK (armeabi-v7a)
+        uses: actions/upload-artifact@v6
+        with:
+          name: kinetik-agent-debug-armeabi-v7a-32bit
+          path: mobile_app/build/app/outputs/flutter-apk/app-armeabi-v7a-debug.apk
+          if-no-files-found: error
