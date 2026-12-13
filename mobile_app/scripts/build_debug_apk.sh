@@ -32,8 +32,8 @@ echo "==> Verificando versión de Gradle Wrapper"
 echo "==> Compilando APK Debug universal y por arquitectura (armeabi-v7a / arm64-v8a / x86_64)"
 (
   cd "$APP_DIR"
-  flutter build apk --debug
-  flutter build apk --debug --split-per-abi
+  flutter build apk --debug --target-platform android-arm,android-arm64,android-x64
+  flutter build apk --debug --split-per-abi --target-platform android-arm,android-arm64,android-x64
 )
 
 echo "==> APKs Debug generados en $APP_DIR/build/app/outputs/flutter-apk/"
