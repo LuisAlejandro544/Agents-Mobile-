@@ -9,7 +9,7 @@ Documento de referencia rápida para lectura automatizada por LLMs.
 - **Directorio web placeholder:** `/` (`Hello World` en `src/App.tsx`, puerto `3000`)
 
 ## Versiones Fijadas
-- **Flutter / Dart:** `3.50.x` / `3.14.x` (`sdk: '>=3.4.0 <4.0.0'`)
+- **Flutter / Dart:** `3.50.x` / `3.14.x` (`sdk: '>=3.13.0 <4.0.0'`)
 - **Rust:** `1.100.1` (`mobile_app/rust/rust-toolchain.toml`)
 - **Targets Rust Android:** `aarch64-linux-android`, `armv7-linux-androideabi`, `x86_64-linux-android`
 - **Bridge FFI:** `flutter_rust_bridge` `=2.13.0` (`rust_input: crate::api`, `dart_output: lib/src/rust`, `RustLib`)
