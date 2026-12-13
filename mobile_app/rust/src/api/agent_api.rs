@@ -7,7 +7,8 @@ use crate::engine::models::{
     ConversationTurn, ProbeOutcome, ProviderFormat, StreamJobConfig, StreamOutputEvent,
 };
 use crate::engine::provider_adapter::{execute_streaming_chat, probe_endpoint};
-use flutter_rust_bridge::{frb, StreamSink};
+use crate::frb_generated::StreamSink;
+use flutter_rust_bridge::frb;
 
 #[derive(Debug, Clone, Copy)]
 pub enum ApiFormat {

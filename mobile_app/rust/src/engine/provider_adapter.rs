@@ -5,7 +5,7 @@
 use crate::engine::cancellation::{register_stream, unregister_stream};
 use crate::engine::http_client::get_http_client;
 use crate::engine::models::{
-    ConversationTurn, ProbeOutcome, ProviderFormat, StreamJobConfig, StreamOutputEvent,
+    ProbeOutcome, ProviderFormat, StreamJobConfig, StreamOutputEvent,
 };
 use crate::engine::sse_parser::parse_sse_payload;
 use eventsource_stream::Eventsource;
@@ -429,6 +429,7 @@ fn extract_http_error_summary(status: u16, raw_body: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::engine::models::ConversationTurn;
 
     #[test]
     fn builds_correct_urls_for_all_formats() {

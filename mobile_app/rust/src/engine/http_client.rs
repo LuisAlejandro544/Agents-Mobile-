@@ -21,6 +21,9 @@ pub fn get_http_client() -> Result<&'static Client> {
         .context("No se pudo inicializar el cliente HTTP compartido")
 }
 
+// Se mantiene `ring` explícitamente porque compila de forma estable en Android 32-bit (armv7)
+// sin requerir CMake/NASM ni bindgen nativo en NDK.
+#[allow(deprecated)]
 pub fn build_android_safe_client() -> Result<Client> {
     let provider = Arc::new(rustls::crypto::ring::default_provider());
     let _ = rustls::crypto::ring::default_provider().install_default();

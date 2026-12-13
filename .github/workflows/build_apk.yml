@@ -18,10 +18,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -33,7 +33,7 @@ jobs:
           cache: true
 
       - name: Cache Dart Pub & .dart_tool packages
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: |
             ~/.pub-cache
@@ -42,10 +42,11 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pub-
 
-      - name: Set up Rust 1.100.1 with Android 32/64-bit targets
+      - name: Set up Rust 1.100.1 with Android 32/64-bit targets & rustfmt
         uses: dtolnay/rust-toolchain@master
         with:
           toolchain: '1.100.1'
+          components: rustfmt
           targets: aarch64-linux-android, armv7-linux-androideabi, x86_64-linux-android
 
       - name: Cache Rust crates & target artifacts (Swatinem/rust-cache)
@@ -55,16 +56,23 @@ jobs:
             mobile_app/rust
           cache-on-failure: true
 
-      - name: Cache Cargo bin tools (flutter_rust_bridge_codegen)
+      - name: Cache Cargo bin tools (flutter_rust_bridge_codegen & cargo-expand)
         id: cache-cargo-bin
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
-          path: ~/.cargo/bin/flutter_rust_bridge_codegen
-          key: ${{ runner.os }}-frb-codegen-2.13.0-rust-1.100.1
+          path: |
+            ~/.cargo/bin/flutter_rust_bridge_codegen
+            ~/.cargo/bin/cargo-expand
+          key: ${{ runner.os }}-frb-codegen-2.13.0-rust-1.100.1-v2
 
-      - name: Install flutter_rust_bridge_codegen 2.13.0 (if not cached)
-        if: steps.cache-cargo-bin.outputs.cache-hit != 'true'
-        run: cargo install flutter_rust_bridge_codegen --version 2.13.0 --locked
+      - name: Install flutter_rust_bridge_codegen 2.13.0 & cargo-expand (if not cached)
+        run: |
+          if [ ! -x "$HOME/.cargo/bin/flutter_rust_bridge_codegen" ]; then
+            cargo install flutter_rust_bridge_codegen --version 2.13.0 --locked
+          fi
+          if [ ! -x "$HOME/.cargo/bin/cargo-expand" ]; then
+            cargo install cargo-expand --locked
+          fi
 
       - name: Configure Android SDK & NDK paths
         run: |
@@ -90,7 +98,7 @@ jobs:
         run: bash mobile_app/scripts/build_debug_apk.sh
 
       - name: Upload Debug APK Artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: kinetik-agent-debug-apks
           path: |
